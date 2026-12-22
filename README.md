@@ -33,9 +33,9 @@ The testbench currently checks only PE(3,3). Verification of all 16 outputs and 
 
 ## Synthesis (Vivado 2025.1)
 
-The 4×4 systolic array was successfully synthesized using Xilinx Vivado 2025.1.
+The 4×4 array was synthesized with Xilinx Vivado 2025.1 to check its logic resource usage.
 
-**Target FPGA:** Xilinx Artix-7 (`xc7a35tcsg324-1`)
+**Target device:** Xilinx Artix-7 (`xc7a35tcsg324-1`)
 
 ### Resource Utilization
 
@@ -45,14 +45,16 @@ The 4×4 systolic array was successfully synthesized using Xilinx Vivado 2025.1.
 | Slice Registers (FFs) | 704 | 41,600 | 1.69% |
 | DSP | 0 | 90 | 0.00% |
 | Block RAM | 0 | 50 | 0.00% |
-| Bonded IOB | 580 | 210 | 276.19% |
 
 ### Notes
 
-- All 16 PEs were included in the synthesized design.
-- Multiplication and accumulation logic was mapped to LUTs and carry chains (320 CARRY4 cells).
-- No DSP blocks or Block RAM resources were used.
-- The top-level array exposes 68 input bits and 512 output bits, exceeding the available I/O resources of the target device.
-- Synthesis was completed successfully, but placement, routing, and timing verification have not yet been performed.
+- All 16 PEs are included in the synthesized design.
+- The INT8 multiply-accumulate logic was mapped to LUTs and carry chains (320 CARRY4 cells); no DSP or Block RAM was used.
+- The array is synthesized as a standalone top module, so all 16 32-bit accumulator outputs (512 bits) and 68 input bits appear as device pins (580 I/O, more than the 210 available). This is a property of the test top level, not of the array logic.
+- Placement, routing, and timing analysis have not been performed yet.
 
-**Current status:** Synthesis completed. FPGA implementation requires redesigning the top-level I/O interface.
+### Next Steps
+
+- Verify all 16 outputs against a Python reference for full matrix multiplication
+- Add a top-level wrapper that reads results sequentially (output multiplexing/serialization) to fit the device I/O
+- Run implementation and timing analysis
