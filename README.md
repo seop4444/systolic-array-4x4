@@ -35,22 +35,22 @@ The testbench currently checks only PE(3,3). Verification of all 16 outputs and 
 
 The 4×4 array was synthesized with Xilinx Vivado 2025.1 to check its logic resource usage.
 
-**Target device:** Xilinx Artix-7 (`xc7a35tcsg324-1`)
+**Target device:** Xilinx Artix-7 (`xc7a75tfgg484-1`, school lab kit)
 
 ### Resource Utilization
 
 | Resource | Used | Available | Utilization |
 |---|---:|---:|---:|
-| Slice LUTs | 1,474 | 20,800 | 7.09% |
-| Slice Registers (FFs) | 704 | 41,600 | 1.69% |
-| DSP | 0 | 90 | 0.00% |
-| Block RAM | 0 | 50 | 0.00% |
+| Slice LUTs | 1,474 | 47,200 | 3.12% |
+| Slice Registers (FFs) | 704 | 94,400 | 0.75% |
+| DSP | 0 | 180 | 0.00% |
+| Block RAM | 0 | 105 | 0.00% |
 
 ### Notes
 
 - All 16 PEs are included in the synthesized design.
 - The INT8 multiply-accumulate logic was mapped to LUTs and carry chains (320 CARRY4 cells); no DSP or Block RAM was used.
-- The array is synthesized as a standalone top module, so all 16 32-bit accumulator outputs (512 bits) and 68 input bits appear as device pins (580 I/O, more than the 210 available). This is a property of the test top level, not of the array logic.
+- The array is synthesized as a standalone top module, so all 16 32-bit accumulator outputs (512 bits) and 68 input bits appear as device pins (580 I/O, more than the 285 available). This is a property of the test top level, not of the array logic.
 - Placement, routing, and timing analysis have not been performed yet.
 
 ### Next Steps
